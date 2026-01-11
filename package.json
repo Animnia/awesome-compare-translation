@@ -1,0 +1,240 @@
+{
+  "name": "awesome-compare-translation",
+  "displayName": "超棒的对照翻译 (Awesome Compare Translation)",
+  "description": "A VS Code translation extension that displays translations alongside original text / 在原文旁边显示翻译结果的对照翻译插件",
+  "version": "0.0.1",
+  "publisher": "Animnia",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Animnia/awesome-compare-translation"
+  },
+  "bugs": {
+    "url": "https://github.com/Animnia/awesome-compare-translation/issues"
+  },
+  "homepage": "https://github.com/Animnia/awesome-compare-translation#readme",
+  "keywords": [
+    "translate",
+    "translation",
+    "翻译",
+    "对照翻译",
+    "compare translation",
+    "google translate",
+    "openai",
+    "deepseek",
+    "multilingual"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "awesomeCompareTranslation.translateSelection",
+        "title": "翻译选中文本/剪贴板",
+        "category": "对照翻译"
+      },
+      {
+        "command": "awesomeCompareTranslation.translateClipboard",
+        "title": "翻译剪贴板内容",
+        "category": "对照翻译"
+      },
+      {
+        "command": "awesomeCompareTranslation.toggleCompareTranslation",
+        "title": "切换对照翻译",
+        "category": "对照翻译"
+      },
+      {
+        "command": "awesomeCompareTranslation.setApiKey",
+        "title": "设置 API Key",
+        "category": "对照翻译"
+      },
+      {
+        "command": "awesomeCompareTranslation.showHistory",
+        "title": "查看翻译历史",
+        "category": "对照翻译"
+      },
+      {
+        "command": "awesomeCompareTranslation.clearHistory",
+        "title": "清除翻译历史",
+        "category": "对照翻译"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "awesomeCompareTranslation.translateSelection",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "awesomeCompareTranslation.toggleCompareTranslation",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "awesomeCompareTranslation.translateSelection",
+          "when": "true"
+        },
+        {
+          "command": "awesomeCompareTranslation.translateClipboard",
+          "when": "true"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "awesomeCompareTranslation.translateSelection",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t"
+      },
+      {
+        "command": "awesomeCompareTranslation.translateClipboard",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t"
+      },
+      {
+        "command": "awesomeCompareTranslation.toggleCompareTranslation",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i"
+      }
+    ],
+    "configuration": {
+      "title": "超棒的对照翻译",
+      "properties": {
+        "awesomeCompareTranslation.uiLanguage": {
+          "type": "string",
+          "default": "zh-CN",
+          "enum": ["zh-CN", "en"],
+          "enumDescriptions": [
+            "简体中文",
+            "English"
+          ],
+          "description": "界面语言 / UI Language"
+        },
+        "awesomeCompareTranslation.engine": {
+          "type": "string",
+          "default": "google",
+          "enum": ["google", "microsoft", "openai", "deepseek", "glm"],
+          "enumDescriptions": [
+            "Google 翻译 API",
+            "Microsoft 翻译 API",
+            "OpenAI / ChatGPT API",
+            "DeepSeek API",
+            "GLM (智谱) API"
+          ],
+          "description": "选择翻译引擎"
+        },
+        "awesomeCompareTranslation.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "翻译 API 密钥"
+        },
+        "awesomeCompareTranslation.targetLanguage": {
+          "type": "string",
+          "default": "zh-CN",
+          "enum": ["zh-CN", "zh-TW", "en", "ja", "ko", "fr", "de", "es", "ru", "pt", "it", "ar", "vi", "th"],
+          "enumDescriptions": [
+            "简体中文",
+            "繁体中文",
+            "英语",
+            "日语",
+            "韩语",
+            "法语",
+            "德语",
+            "西班牙语",
+            "俄语",
+            "葡萄牙语",
+            "意大利语",
+            "阿拉伯语",
+            "越南语",
+            "泰语"
+          ],
+          "description": "目标语言"
+        },
+        "awesomeCompareTranslation.sourceLanguage": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "zh-CN", "zh-TW", "en", "ja", "ko", "fr", "de", "es", "ru", "pt", "it", "ar", "vi", "th"],
+          "enumDescriptions": [
+            "自动检测",
+            "简体中文",
+            "繁体中文",
+            "英语",
+            "日语",
+            "韩语",
+            "法语",
+            "德语",
+            "西班牙语",
+            "俄语",
+            "葡萄牙语",
+            "意大利语",
+            "阿拉伯语",
+            "越南语",
+            "泰语"
+          ],
+          "description": "源语言（auto 为自动检测）"
+        },
+        "awesomeCompareTranslation.displayStyle.color": {
+          "type": "string",
+          "default": "",
+          "description": "译文颜色（留空使用主题默认色）"
+        },
+        "awesomeCompareTranslation.displayStyle.opacity": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0.1,
+          "maximum": 1,
+          "description": "译文透明度"
+        },
+        "awesomeCompareTranslation.proxy.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "启用代理"
+        },
+        "awesomeCompareTranslation.proxy.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "代理服务器地址"
+        },
+        "awesomeCompareTranslation.proxy.port": {
+          "type": "number",
+          "default": 7890,
+          "description": "代理服务器端口"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "build:watch": "npm run build -- --watch",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.54.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.2",
+    "@vscode/test-electron": "^2.3.8"
+  },
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}
