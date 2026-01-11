@@ -6,23 +6,28 @@
 
 ## 中文
 
-在原文旁边显示翻译结果的对照翻译 VS Code 插件。
+在原文旁边显示翻译结果的对照翻译 VS Code 插件。极致轻量化，极致速度！
+建议使用GLM（智谱）api，速度最快，官网注册可免费获得大量token！
 
 ### 功能特性
 
 #### 🔤 选中翻译
-- 选中文本后，通过快捷键 `Ctrl+Shift+T` (Mac: `Cmd+Shift+T`) 或右键菜单触发翻译
+- 选中文本后，立即触发悬浮窗翻译，速度极快
+- 也可通过快捷键 `Ctrl+Shift+T` (Mac: `Cmd+Shift+T`) 翻译 
 - **支持翻译 VS Code 任意页面的文本**（如扩展介绍、更新日志等）
+![](images/1.png)
 
 #### 📋 剪贴板翻译
 - 快捷键 `Ctrl+Alt+T` (Mac: `Cmd+Alt+T`) 直接翻译剪贴板内容
 - 适用于从任意位置复制的文本（网页、PDF、其他应用等）
 - 翻译结果在侧边面板中显示
+![](images/2.png)
 
 #### 📖 对照翻译
 - 一键翻译当前文档中的所有注释/段落
 - 快捷键 `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`) 切换对照翻译
 - 译文在原文旁边显示，方便对照阅读
+![](images/3.png)
 
 #### 🤖 多引擎支持
 - Google Translate API
@@ -117,16 +122,19 @@ A VS Code extension that displays translation results alongside the original tex
 #### 🔤 Selection Translation
 - Select text and translate via `Ctrl+Shift+T` (Mac: `Cmd+Shift+T`) or right-click menu
 - **Supports translating text from any VS Code page** (extensions, changelogs, etc.)
+![](images/1.png)
 
 #### 📋 Clipboard Translation
 - `Ctrl+Alt+T` (Mac: `Cmd+Alt+T`) to translate clipboard content directly
 - Works with text copied from anywhere (web pages, PDFs, other apps)
 - Results displayed in a side panel
+![](images/2.png)
 
 #### 📖 Compare Translation
 - One-click translation for all comments/paragraphs in current document
 - `Ctrl+Shift+I` (Mac: `Cmd+Shift+I`) to toggle compare translation
 - Translation displayed next to original text for easy comparison
+![](images/3.png)
 
 #### 🤖 Multiple Translation Engines
 - Google Translate API
